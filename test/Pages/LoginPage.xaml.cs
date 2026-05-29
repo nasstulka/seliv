@@ -38,24 +38,24 @@ namespace test.Pages
                 var user = AppData.db.Users.FirstOrDefault
                     (u => u.Login == TxbLogin.Text);
 
-                if (user != null && user.is_blocked == true)
+                if (user != null && user.Is_Blocked == true)
                 {
                     MessageBox.Show("Вы заблокированы. Обратитесь к администратору.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
                 var CurrentUser = AppData.db.Users.FirstOrDefault
-                    (u => u.Login == TxbLogin.Text && u.Password == TxbPassword.Text);
+                    (u => u.Login == TxbLogin.Text && u.Password_Hash == TxbPassword.Text);
 
                 if (CurrentUser == null)
                 {
                     // Считаем попытки в БД
                     if (user != null)
                     {
-                        user.attemps = (user.attemps ?? 0) + 1;
-                        if (user.attemps >= 3)
+                        user.Failed_Attempts = (user.Failed_Attempts ?? 0) + 1;
+                        if (user.Failed_Attempts >= 3)
                         {
-                            user.is_blocked = true;
+                            user.Is_Blocked = true;
                             AppData.db.SaveChanges();
                             MessageBox.Show("Вы заблокированы. Обратитесь к администратору.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
@@ -73,10 +73,10 @@ namespace test.Pages
                 else
                 {
                     // Сброс попыток при успешном входе
-                    CurrentUser.attemps = 0;
+                    CurrentUser.Failed_Attempts = 0;
                     AppData.db.SaveChanges();
 
-                    switch (CurrentUser.RoleID)
+                    switch (CurrentUser.ID_Role)
                     {
                         case 1:
                             NavigationService.Navigate(new AdminPage());

@@ -9,6 +9,6 @@ namespace test.Classes
 {
     internal class AppData
     {
-        public static module4Entities db = new module4Entities();
+        public static blyahamuhaEntities1 db = new blyahamuhaEntities1();
     }
 }

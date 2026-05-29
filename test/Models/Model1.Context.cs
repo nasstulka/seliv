@@ -13,10 +13,10 @@ namespace test.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class module4Entities : DbContext
+    public partial class blyahamuhaEntities1 : DbContext
     {
-        public module4Entities()
-            : base("name=module4Entities")
+        public blyahamuhaEntities1()
+            : base("name=blyahamuhaEntities1")
         {
         }
     
@@ -25,7 +25,7 @@ namespace test.Models
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<Role> Role { get; set; }
+        public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }
 }

@@ -42,10 +42,10 @@ namespace test.Pages
             AppData.db.Users.Add(new Users
             {
                 Login = TxbLogin.Text,
-                Password = TxbPassword.Text,
-                RoleID = CmbRole.SelectedIndex == 0 ? 2 : 1,
-                is_blocked = (bool)ChkBlocked.IsChecked,
-                attemps = 0
+                Password_Hash = TxbPassword.Text,
+                ID_Role = CmbRole.SelectedIndex == 0 ? 2 : 1,
+                Is_Blocked = (bool)ChkBlocked.IsChecked,
+                Failed_Attempts = 0
             });
 
             AppData.db.SaveChanges();
@@ -64,9 +64,9 @@ namespace test.Pages
             }
 
             u.Login = TxbLogin.Text;
-            u.Password = TxbPassword.Text;
-            u.RoleID = CmbRole.SelectedIndex == 0 ? 2 : 1;
-            u.is_blocked = (bool)ChkBlocked.IsChecked;
+            u.Password_Hash = TxbPassword.Text;
+            u.ID_Role = CmbRole.SelectedIndex == 0 ? 2 : 1;
+            u.Is_Blocked = (bool)ChkBlocked.IsChecked;
             AppData.db.SaveChanges();
             LoadUsers();
             ClearForm();
@@ -79,9 +79,9 @@ namespace test.Pages
             if (u != null)
             {
                 TxbLogin.Text = u.Login;
-                TxbPassword.Text = u.Password;
-                CmbRole.SelectedIndex = u.RoleID == 2 ? 0 : 1;
-                ChkBlocked.IsChecked = u.is_blocked;
+                TxbPassword.Text = u.Password_Hash;
+                CmbRole.SelectedIndex = u.ID_Role == 2 ? 0 : 1;
+                ChkBlocked.IsChecked = u.Is_Blocked;
             }
         }
 

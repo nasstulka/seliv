@@ -10,7 +10,7 @@
       MinHeight="100"
       Title="Страница авторизации">
 
-    <Grid Background="LightGray">
+    <Grid Background="LightGreen">
         <StackPanel VerticalAlignment="Center"
                     Width="200"
                     Height="Auto"

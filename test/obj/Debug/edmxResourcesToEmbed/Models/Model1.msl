@@ -1,23 +1,23 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-  <EntityContainerMapping StorageEntityContainer="Хранилище module4ModelContainer" CdmEntityContainer="module4Entities">
-    <EntitySetMapping Name="Role">
-      <EntityTypeMapping TypeName="module4Model.Role">
-        <MappingFragment StoreEntitySet="Role">
-          <ScalarProperty Name="Id" ColumnName="Id" />
-          <ScalarProperty Name="Title" ColumnName="Title" />
+  <EntityContainerMapping StorageEntityContainer="Хранилище blyahamuhaModelContainer" CdmEntityContainer="blyahamuhaEntities1">
+    <EntitySetMapping Name="Roles">
+      <EntityTypeMapping TypeName="blyahamuhaModel.Roles">
+        <MappingFragment StoreEntitySet="Roles">
+          <ScalarProperty Name="ID_Role" ColumnName="ID_Role" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
     <EntitySetMapping Name="Users">
-      <EntityTypeMapping TypeName="module4Model.Users">
+      <EntityTypeMapping TypeName="blyahamuhaModel.Users">
         <MappingFragment StoreEntitySet="Users">
-          <ScalarProperty Name="Id" ColumnName="Id" />
-          <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+          <ScalarProperty Name="ID_User" ColumnName="ID_User" />
+          <ScalarProperty Name="ID_Role" ColumnName="ID_Role" />
           <ScalarProperty Name="Login" ColumnName="Login" />
-          <ScalarProperty Name="Password" ColumnName="Password" />
-          <ScalarProperty Name="is_blocked" ColumnName="is_blocked" />
-          <ScalarProperty Name="attemps" ColumnName="attemps" />
+          <ScalarProperty Name="Password_Hash" ColumnName="Password_Hash" />
+          <ScalarProperty Name="Is_Blocked" ColumnName="Is_Blocked" />
+          <ScalarProperty Name="Failed_Attempts" ColumnName="Failed_Attempts" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
